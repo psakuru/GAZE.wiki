@@ -3,7 +3,7 @@ A game tree maintains the basic information of a game. It is responsible for mai
 
 ## Notation
 
-T  A type that is a model of Game Tree.
+T  A type that is a model of Game Tree.\\
 gt  An object of type T.
 
 ## Associated Types
