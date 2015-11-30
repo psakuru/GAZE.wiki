@@ -35,3 +35,5 @@ gaze::game_traits<T>::degree_size_type
 ** `gaze::game_traits<T>::state_value_type`**
 
 ## Methods and operators
+
+## Notes
