@@ -10,7 +10,7 @@ A game tree maintains the basic information of a game. It is responsible for mai
 
 ### vertex_property
 `gaze::game_traits<T>::vertex_property`
-  * A vertex_property corresponds to a vertex of game tree. It maintains all the necessary game state information. 
+A vertex_property corresponds to a vertex of game tree. It maintains all the necessary game state information. 
 
 * `gaze::game_traits<T>::vertex_iterator`
 * `gaze::game_traits<T>::game_state`
