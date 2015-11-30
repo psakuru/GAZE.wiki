@@ -12,5 +12,3 @@
     * Usage Guide
 * Algorithms
   * Alpha-beta Pruning
-
-[[https://gist.github.com/chaitu236/25f2456c8b56db42b1ab#file-test-cpp]]
