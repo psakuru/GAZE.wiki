@@ -9,3 +9,7 @@ A game tree maintains the basic information of a game. It is responsible for mai
 ## Associated Types
 
 * `gaze::game_traits<T>::vertex_property`
+* `gaze::game_traits<T>::vertex_iterator`
+* `gaze::game_traits<T>::game_state`
+* `gaze::game_traits<T>::state_value_type`
+* `gaze::game_traits<T>::degree_size_type`
