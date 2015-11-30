@@ -7,14 +7,9 @@ A game tree maintains the basic information of a game. It is responsible for mai
 * `gt`  An object of type T.
 
 ## Associated Types
-1. First ordered list item
-2. Another item
-⋅⋅* Unordered sub-list. 
-1. Actual numbers don't matter, just that it's a number
-⋅⋅1. Ordered sub-list
-4. And another item.
+
 * gaze::game_traits<T>::vertex_property
-..* A vertex_property corresponds to a vertex of game tree. It maintains all the necessary game state information. 
+* * A vertex_property corresponds to a vertex of game tree. It maintains all the necessary game state information. 
 * `gaze::game_traits<T>::vertex_iterator`
 * `gaze::game_traits<T>::game_state`
 * `gaze::game_traits<T>::state_value_type`
