@@ -33,4 +33,4 @@ gaze::game_traits<T>::degree_size_type
    degree_size_type corresponds to the unsigned integral type used for representing the number of child vertices branching off the current vertex.
 
 
-* `gaze::game_traits<T>::state_value_type`
+** `gaze::game_traits<T>::state_value_type`**
