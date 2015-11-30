@@ -1,3 +1,3 @@
 * [[Gaze]]
 * Concepts
-  ** [[Game Tree Concept]]
+  * [[Game Tree Concept]]
