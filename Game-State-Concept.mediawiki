@@ -1,0 +1,100 @@
+{{cpp/concept/title|Container}}
+{{cpp/concept/navbar}}
+
+A {{tt|Container}} is an object used to store other objects and taking care of the management of the memory used by the objects it contains.
+
+===Requirements===
+* {{ttb|C}} Container type
+* {{ttb|T}} Element type
+* {{ttb|a}}, {{ttb|b}} Objects of type {{ttb|C}}
+====Types====
+{|class=wikitable
+!name||type||notes
+|-
+|{{tt|value_type}}||T||{{concept|Eraseable}}
+|-
+|{{tt|reference}}||T&||
+|-
+|{{tt|const_reference}}||const T&||
+|-
+|{{tt|iterator}}||iterator pointing to T||{{concept|ForwardIterator}}<br/>convertible to {{ttb|const_iterator}}
+|-
+|{{tt|const_iterator}}||const iterator pointing to T||{{concept|ForwardIterator}}
+|-
+|{{tt|difference_type}}||signed integer
+|must be the same as {{ttb|[[cpp/iterator/iterator_traits|iterator_traits]]::difference_type}} for {{ttb|iterator}} and {{ttb|const_iterator}}
+|-
+|{{tt|size_type}}||unsigned integer||large enough to represent all positive values of {{ttb|difference_type}}
+|}
+====Methods and operators====
+{|class=wikitable
+!expression||return type||semantics||conditions||complexity
+|-
+|{{c|C()}}||C||Creates an empty container|| Post: C().empty() == true||Constant
+|-
+|{{c|C(a)}}||C||Create a copy of {{ttb|a}}||Pre: T must be {{concept|CopyInsertable}}<br/>Post: a == C(a)||Linear
+|-
+|{{c|a {{=}} b}}||C&||All elements of {{ttb|a}} are destroyed or move assigned to elements of b||Post: a == b||Linear
+|-
+|{{c|(&a)->~C()}}||void||Destroy all elements and free all memory||  ||Linear
+|-
+|{{c|a.begin()}}||(const_)iterator||Iterator to the first element|| ||Constant
+|-
+|{{c|a.end()}}||(const_)iterator||Iterator to one past the last element||  ||Constant
+|-
+|{{c|a.cbegin()}}{{mark since c++11}}||const_iterator||{{c|const_cast<const C&>(a).begin()}}|| ||Constant
+|-
+|{{c|a.cend()}}{{mark since c++11}}||const_iterator||{{c|const_cast<const C&>(a).end()}}|| ||Constant
+|-
+|{{c|a {{==}} b}} || convertible to bool || {{c|std::equal(a.begin(), a.end(), b.begin(), b.end())}}{{mark since c++14}} ||Pre: T must be {{concept|EqualityComparable}} || Constant<ref>always linear for {{lc|std::forward_list}}</ref> if {{tt|a.size() !{{=}} b.size()}}, linear otherwise
+|-
+|{{c|a !{{=}} b}} || convertible to bool || {{c|!(a{{==}}b)}} || || Linear
+|-
+|{{c|a.swap(b)}} || void || exchanges the values of a and b || 
+| Constant<ref name="array">{{mark since c++11}} Linear for {{lc|std::array}}</ref><ref name="should">{{mark until c++11}} Not strictly constant</ref>
+|-
+|{{c|swap(a,b)}} || void || {{c|a.swap(b)}} || || Constant<ref name="array"/>
+|-
+|{{c|a.size()}} || size_type || {{c|distance(a.begin(),a.end())}} || || Constant<ref name="should" />
+|-
+|{{c|a.max_size()}} || size_type || b.size() where b is the largest possible container || || Constant<ref name="should" />
+|-
+|{{c|a.empty()}} || convertible to bool || {{c|a.begin() {{==}} a.end()}} || || Constant
+|-
+!colspan=6|notes
+|-
+|colspan=6|<references/>
+|}
+
+{{rev begin}}
+{{rev |since=c++14|
+Given
+
+* {{tt|i}} and {{tt|j}}, objects of a container's {{tt|iterator}} type,
+
+In the expressions {{c|i {{==}} j}}, {{c|i !{{=}} j}}, {{c|i < j}}, {{c|i <{{=}} j}}, {{c|i >{{=}} j}}, {{c|i > j}}, {{c|i - j}}, either or both may be replaced by an object of the container's {{tt|const_iterator}} type referring to the same element with no change in semantics.
+}}
+{{rev end}}
+
+===Container data races===
+see [[cpp/container#Thread_safety|container thread safety]]
+
+===Other concepts===
+;C
+* {{concept|DefaultConstructible}}
+* {{concept|CopyConstructible}}
+* {{concept|EqualityComparable}}
+* {{concept|Swappable}}
+;T
+* {{concept|CopyInsertable}}
+* {{concept|EqualityComparable}}
+* {{concept|Destructible}}
+
+[[de:cpp/concept/Container]]
+[[es:cpp/concept/Container]]
+[[fr:cpp/concept/Container]]
+[[it:cpp/concept/Container]]
+[[ja:cpp/concept/Container]]
+[[pt:cpp/concept/Container]]
+[[ru:cpp/concept/Container]]
+[[zh:cpp/concept/Container]]
